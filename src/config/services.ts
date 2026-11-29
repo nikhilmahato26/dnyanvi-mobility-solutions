@@ -1,23 +1,17 @@
-import localCarImg from '../assets/services/local-car-rental.webp';
-import airportImg from '../assets/services/airport-transfer.webp';
-import outstationImg from '../assets/services/outstation-travel.webp';
-import holidayImg from '../assets/services/holiday-packages.webp';
-import pilgrimageImg from '../assets/services/pilgrimage-tours.webp';
-import luxuryImg from '../assets/services/luxury-rentals.webp';
-import weddingImg from '../assets/services/wedding-transport.webp';
-import tempoBusImg from '../assets/services/tempo-traveller-bus.webp';
-import corporateImg from '../assets/services/corporate-travel.webp';
+import airportImg from './../assets/services/service-airport.webp';
+import corporateImg from './../assets/services/service-corporate.webp';
+import cityImg from './../assets/services/service-city.webp';
+import outstationImg from './../assets/services/service-outstation.webp';
+import groupImg from './../assets/fleet/tempo-traveller.webp';
+import luxuryImg from './../assets/fleet/WhatsApp Image 2026-11-28 at 22.10.46.jpeg';
 
 export type ServiceIconName =
-  | 'car'
   | 'plane'
+  | 'briefcase'
+  | 'car'
   | 'route'
-  | 'mountain-sun'
-  | 'landmark'
-  | 'crown'
-  | 'heart'
   | 'bus'
-  | 'briefcase';
+  | 'crown';
 
 export interface ServiceItem {
   id: string;
@@ -32,131 +26,91 @@ export interface ServiceItem {
   whatsappMessage: string;
 }
 
+export const SERVICES_BANNER_IMAGE = airportImg;
+
 export const SERVICES: ServiceItem[] = [
   {
-    id: 'local-car-rental',
-    number: '01',
-    title: 'Local Car Rental Services',
-    shortTitle: 'Local Car Rentals',
-    description:
-      'Convenient car rental services for local travel, city transportation, personal visits and daily requirements.',
-    image: localCarImg,
-    imageAlt: 'Silver executive sedan parked on a leafy urban avenue in Pune',
-    iconName: 'car',
-    bookingTypeOption: 'Local Car Rental',
-    whatsappMessage:
-      'Hello Dnyanvi Mobility Solutions, I would like to enquire about Local Car Rental Services in Pune. Please share the available vehicle options and details.',
-  },
-  {
     id: 'airport-transfers',
-    number: '02',
-    title: 'Airport Pickup & Drop Services',
+    number: '01',
+    title: 'Airport Transfers',
     shortTitle: 'Airport Transfers',
     description:
-      'Reliable and punctual airport transfers with professional chauffeurs.',
+      'On-time pickup & drop services to and from the airport with verified chauffeurs and luggage assistance.',
     image: airportImg,
-    imageAlt: 'Midnight-navy luxury sedan waiting with chauffeur outside a modern airport terminal at dusk',
+    imageAlt: 'Modern international airport terminal at golden dusk with aircraft ascending',
     iconName: 'plane',
-    bookingTypeOption: 'Airport Pickup & Drop',
+    bookingTypeOption: 'Airport Transfers',
     whatsappMessage:
-      'Hello Dnyanvi Mobility Solutions, I would like to enquire about Airport Pickup & Drop Services. Please share the travel options and details.',
+      'Hello Dnyanvi Mobility Solutions, I would like to enquire about Airport Transfers. Please share availability and rates.',
   },
   {
-    id: 'outstation-travel',
+    id: 'corporate-business-travel',
+    number: '02',
+    title: 'Corporate & Business Travel',
+    shortTitle: 'Corporate Travel',
+    description:
+      'Employee transportation, business meetings and corporate events managed with punctual executive precision.',
+    image: corporateImg,
+    imageAlt: 'Modern glass corporate office towers in a landscaped business park',
+    iconName: 'briefcase',
+    bookingTypeOption: 'Corporate & Business Travel',
+    whatsappMessage:
+      'Hello Dnyanvi Mobility Solutions, I would like to enquire about Corporate & Business Travel services. Please share details.',
+  },
+  {
+    id: 'local-city-travel',
     number: '03',
+    title: 'Local & City Travel',
+    shortTitle: 'Local & City Travel',
+    description:
+      'Flexible and comfortable travel within the city for meetings, office commutes and personal use.',
+    image: cityImg,
+    imageAlt: 'Clean urban multi-lane expressway and modern city skyline in daylight',
+    iconName: 'car',
+    bookingTypeOption: 'Local & City Travel',
+    whatsappMessage:
+      'Hello Dnyanvi Mobility Solutions, I would like to enquire about Local & City Travel in Pune. Please share available packages.',
+  },
+  {
+    id: 'outstation-intercity-travel',
+    number: '04',
     title: 'Outstation & Intercity Travel',
     shortTitle: 'Outstation Travel',
     description:
-      'Comfortable one-way and round-trip transportation for outstation journeys and family trips.',
+      'Intercity travel for business, family trips and long-distance one-way or round-trip journeys.',
     image: outstationImg,
-    imageAlt: 'Pearl-white family touring MPV driving on a scenic Sahyadri mountain expressway',
+    imageAlt: 'Scenic winding mountain highway through lush green hills at morning light',
     iconName: 'route',
-    bookingTypeOption: 'Outstation / Intercity',
+    bookingTypeOption: 'Outstation & Intercity Travel',
     whatsappMessage:
-      'Hello Dnyanvi Mobility Solutions, I would like to enquire about Outstation & Intercity Travel. Please share the vehicle options and details.',
+      'Hello Dnyanvi Mobility Solutions, I would like to enquire about Outstation & Intercity Travel. Please share vehicle options and rates.',
   },
   {
-    id: 'holiday-packages',
-    number: '04',
-    title: 'Holiday Packages & Sightseeing',
-    shortTitle: 'Holiday Packages',
-    description:
-      'Customized tour packages to popular destinations like Mahabaleshwar, Lonavala, Konkan and nearby tourist attractions.',
-    image: holidayImg,
-    imageAlt: 'Touring MPV parked at a golden sunrise valley overlook in the Western Ghats',
-    iconName: 'mountain-sun',
-    bookingTypeOption: 'Holiday Package',
-    whatsappMessage:
-      'Hello Dnyanvi Mobility Solutions, I would like to enquire about Holiday Packages & Sightseeing trips. Please share the travel options and details.',
-  },
-  {
-    id: 'pilgrimage-tours',
+    id: 'group-transportation',
     number: '05',
-    title: 'Pilgrimage & Religious Tours',
-    shortTitle: 'Pilgrimage Tours',
+    title: 'Group Transportation',
+    shortTitle: 'Group Transportation',
     description:
-      'Comfortable travel arrangements for Shirdi, Bhimashankar, Trimbakeshwar, Grishneshwar, Ashtavinayak and other religious destinations.',
-    image: pilgrimageImg,
-    imageAlt: 'Traditional black-stone Maharashtrian temple courtyard with a touring car on the approach road',
-    iconName: 'landmark',
-    bookingTypeOption: 'Pilgrimage Tour',
+      'Tempo Travellers, Urbania and buses for group travel, corporate events and family outings.',
+    image: groupImg,
+    imageAlt: 'Spacious Force Tempo Traveller van for comfortable group travel',
+    iconName: 'bus',
+    bookingTypeOption: 'Group Transportation',
     whatsappMessage:
-      'Hello Dnyanvi Mobility Solutions, I would like to enquire about Pilgrimage & Religious Tours. Please share the available travel options and details.',
+      'Hello Dnyanvi Mobility Solutions, I would like to enquire about Group Transportation (Tempo Traveller / Urbania / Bus). Please share details.',
   },
   {
-    id: 'premium-luxury-cars',
+    id: 'premium-luxury-rentals',
     number: '06',
     title: 'Premium & Luxury Car Rentals',
     shortTitle: 'Luxury Car Rentals',
     description:
-      'Premium vehicles with professional chauffeurs for business travel, VIP guests and special occasions.',
+      'Executive and luxury vehicles for business travel, VIP guests and special occasions.',
     image: luxuryImg,
-    imageAlt: 'Dark luxury executive sedan parked beneath warm heritage stone arches at twilight',
+    imageAlt: 'Dnyanvi Mobility Solutions white Mercedes-Benz E220 executive luxury sedan',
     iconName: 'crown',
-    bookingTypeOption: 'Premium / Luxury Car Rental',
+    bookingTypeOption: 'Premium & Luxury Car Rentals',
     whatsappMessage:
-      'Hello Dnyanvi Mobility Solutions, I would like to enquire about Premium & Luxury Car Rentals. Please share the vehicle options and details.',
-  },
-  {
-    id: 'wedding-transport',
-    number: '07',
-    title: 'Wedding & Special Occasion Transportation',
-    shortTitle: 'Wedding Transportation',
-    description:
-      'Dedicated vehicle arrangements for weddings, engagements, family functions and celebrations.',
-    image: weddingImg,
-    imageAlt: 'Pearl-white luxury wedding sedan adorned with cream floral arrangements in a palace courtyard',
-    iconName: 'heart',
-    bookingTypeOption: 'Wedding / Special Occasion',
-    whatsappMessage:
-      'Hello Dnyanvi Mobility Solutions, I would like to enquire about Wedding & Special Occasion Transportation. Please share the vehicle options and details.',
-  },
-  {
-    id: 'tempo-traveller-bus',
-    number: '08',
-    title: 'Tempo Traveller & Bus Rentals',
-    shortTitle: 'Tempo Traveller & Bus',
-    description:
-      'Spacious transportation solutions for group tours, family outings, corporate trips and events.',
-    image: tempoBusImg,
-    imageAlt: 'Spacious black executive passenger van for comfortable group travel',
-    iconName: 'bus',
-    bookingTypeOption: 'Tempo Traveller / Bus',
-    whatsappMessage:
-      'Hello Dnyanvi Mobility Solutions, I would like to enquire about Tempo Traveller & Bus Rentals for group travel. Please share the options and details.',
-  },
-  {
-    id: 'corporate-travel',
-    number: '09',
-    title: 'Corporate & Business Travel',
-    shortTitle: 'Corporate Travel',
-    description:
-      'Professional transportation solutions for corporate meetings, employee travel, business visits and official assignments.',
-    image: corporateImg,
-    imageAlt: 'Executive dark luxury sedan for corporate meetings and business travel',
-    iconName: 'briefcase',
-    bookingTypeOption: 'Corporate Travel',
-    whatsappMessage:
-      'Hello Dnyanvi Mobility Solutions, I would like to enquire about Corporate & Business Travel services. Please share the details.',
+      'Hello Dnyanvi Mobility Solutions, I would like to enquire about Premium & Luxury Car Rentals. Please share available vehicles and rates.',
   },
 ];

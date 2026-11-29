@@ -1,93 +1,81 @@
+import { Link } from 'react-router-dom';
 import { Mail, MapPin, Phone, MessageCircle } from 'lucide-react';
 import { BUSINESS, NAV_ITEMS } from '../config/business';
-import { Button } from './Button';
-
-const FOOTER_SERVICES = [
-  'Local Car Rentals',
-  'Airport Transfers',
-  'Outstation Travel',
-  'Holiday Packages',
-  'Pilgrimage Tours',
-  'Corporate Travel',
-];
+import { SERVICES } from '../config/services';
 
 export function Footer() {
   return (
-    <footer className="border-t border-[#AF702C]/25 bg-[#061727] text-slate-300">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+    <footer className="border-t border-[#AF702C]/30 bg-[#061727] text-slate-300">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
-          <div className="lg:col-span-4 space-y-5">
-            <a
-              href="#home"
-              className="inline-block rounded-[4px] bg-[#FDFDFD] p-2.5 shadow-sm ring-1 ring-white/15"
-              aria-label={`${BUSINESS.name} — Back to top`}
+          <div className="space-y-4 lg:col-span-4">
+            <Link
+              to="/"
+              className="inline-block rounded-[4px] bg-white p-2 shadow-sm"
+              aria-label={`${BUSINESS.name} — Back to home`}
             >
               <img
                 src={BUSINESS.logo.src}
                 alt={BUSINESS.logo.alt}
-                className="h-16 w-auto object-contain"
+                className="h-14 w-auto object-contain"
               />
-            </a>
+            </Link>
 
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#DC9D55]">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#DC9D55]">
                 {BUSINESS.tagline}
               </p>
-              <p className="mt-2.5 max-w-sm text-sm leading-relaxed text-slate-300/90">
+              <p className="mt-2 max-w-sm text-sm leading-relaxed text-slate-300/90">
                 {BUSINESS.footerDescription}
               </p>
             </div>
-
-            <Button href="#booking" variant="primary" size="md">
-              BOOK YOUR JOURNEY
-            </Button>
           </div>
 
-          {/* Quick Links */}
+          {/* Quick Links (3 Pages Only) */}
           <div className="lg:col-span-2">
             <h3 className="font-serif text-base font-semibold text-white">
               Quick Links
             </h3>
             <ul className="mt-4 space-y-2.5">
               {NAV_ITEMS.map((item) => (
-                <li key={item.href}>
-                  <a
-                    href={item.href}
+                <li key={item.to}>
+                  <Link
+                    to={item.to}
                     className="text-sm text-slate-300 transition-colors hover:text-[#DC9D55]"
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Services */}
+          {/* 6 Main Services */}
           <div className="lg:col-span-3">
             <h3 className="font-serif text-base font-semibold text-white">
-              Services
+              Our Services
             </h3>
             <ul className="mt-4 space-y-2.5">
-              {FOOTER_SERVICES.map((serviceLabel) => (
-                <li key={serviceLabel}>
-                  <a
-                    href="#services"
+              {SERVICES.map((service) => (
+                <li key={service.id}>
+                  <Link
+                    to="/services-fleet#services"
                     className="text-sm text-slate-300 transition-colors hover:text-[#DC9D55]"
                   >
-                    {serviceLabel}
-                  </a>
+                    {service.title}
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Contact */}
+          {/* Connect With Us */}
           <div className="lg:col-span-3">
             <h3 className="font-serif text-base font-semibold text-white">
               Connect With Us
             </h3>
-            <ul className="mt-4 space-y-3.5 text-sm">
+            <ul className="mt-4 space-y-3 text-sm">
               <li>
                 <a
                   href={BUSINESS.phoneHref}
@@ -137,7 +125,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Copyright Bar */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-7 text-center text-xs text-slate-400 sm:flex-row sm:text-left">
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-center text-xs text-slate-400 sm:flex-row sm:text-left">
           <p>© {BUSINESS.copyrightYear} {BUSINESS.name}. All Rights Reserved.</p>
           <p className="text-[#DC9D55]/90">{BUSINESS.closingStatement}</p>
         </div>

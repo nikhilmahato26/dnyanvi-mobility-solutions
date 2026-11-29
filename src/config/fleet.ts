@@ -1,102 +1,153 @@
-import sedanImg from '../assets/fleet/sedan.webp';
-import suvMuvImg from '../assets/fleet/suv-muv.webp';
-import premiumLuxuryImg from '../assets/fleet/premium-luxury.webp';
-import innovaHycrossImg from '../assets/fleet/innova-crysta-hycross.webp';
-import innovaCrystaImg from '../assets/fleet/innova-crysta.webp';
+import dzireImg from '../assets/fleet/WhatsApp Image 2026-11-28 at 22.10.47.jpeg';
+import crystaImg from '../assets/fleet/WhatsApp Image 2026-11-28 at 22.10.47 (2).jpeg';
+import hycrossImg from '../assets/fleet/WhatsApp Image 2026-11-28 at 22.10.48.jpeg';
+import fortunerImg from '../assets/fleet/WhatsApp Image 2026-11-28 at 22.10.47 (1).jpeg';
+import mercedesImg from '../assets/fleet/WhatsApp Image 2026-11-28 at 22.10.46.jpeg';
 import tempoTravellerImg from '../assets/fleet/tempo-traveller.webp';
 import luxuryCoachImg from '../assets/fleet/luxury-coach.webp';
 
+export type FleetFilterKey =
+  | 'All Vehicles'
+  | 'Sedan'
+  | 'MUV'
+  | 'SUV'
+  | 'Luxury'
+  | 'Tempo Traveller'
+  | 'Bus';
+
+export const FLEET_FILTERS: FleetFilterKey[] = [
+  'All Vehicles',
+  'Sedan',
+  'MUV',
+  'SUV',
+  'Luxury',
+  'Tempo Traveller',
+  'Bus',
+];
+
 export interface FleetCategory {
   id: string;
-  title: string;
-  subtitle: string;
+  filterKey: Exclude<FleetFilterKey, 'All Vehicles'>;
+  category: string;
+  models: string;
+  seatingCapacity: string;
+  acDetails: 'AC' | 'AC / Non-AC';
   description: string;
-  idealFor: string[];
   image: string;
-  secondaryImage?: string;
   imageAlt: string;
   bookingPreferenceOption: string;
   whatsappMessage: string;
+  showOnHomeGlance?: boolean;
 }
 
 export const FLEET_CATEGORIES: FleetCategory[] = [
   {
-    id: 'sedan-cars',
-    title: 'Sedan Cars',
-    subtitle: 'City & Executive Comfort',
+    id: 'sedan',
+    filterKey: 'Sedan',
+    category: 'Sedan',
+    models: 'Dzire / Etios',
+    seatingCapacity: '4 + 1 Seater',
+    acDetails: 'AC',
     description:
-      'Refined sedans suited for daily city commuting, airport transfers, business meetings, and comfortable personal travel.',
-    idealFor: ['City Travel', 'Airport Transfers', 'Executive Rides'],
-    image: sedanImg,
-    imageAlt: 'Representative photograph of a modern executive sedan car',
-    bookingPreferenceOption: 'Sedan',
+      'Comfortable and fuel-efficient sedans ideal for city commutes, airport transfers and solo or small-family travel.',
+    image: dzireImg,
+    imageAlt: 'Dnyanvi Mobility Solutions white Maruti Suzuki Dzire sedan',
+    bookingPreferenceOption: 'Sedan (Dzire / Etios)',
     whatsappMessage:
-      'Hello Dnyanvi Mobility Solutions, I would like to enquire about Sedan Cars for my journey. Please share the available options and details.',
+      'Hello Dnyanvi Mobility Solutions, I would like to enquire about Sedan (Dzire / Etios, 4 + 1 Seater AC). Please share availability and rates.',
+    showOnHomeGlance: true,
   },
   {
-    id: 'suv-muv-cars',
-    title: 'SUV & MUV Cars',
-    subtitle: 'Spacious Family Touring',
+    id: 'muv',
+    filterKey: 'MUV',
+    category: 'MUV',
+    models: 'Innova Crysta / Ertiga / Carens',
+    seatingCapacity: '6 + 1 / 7 + 1 Seater',
+    acDetails: 'AC',
     description:
-      'Spacious multi-utility and sport-utility vehicles designed for comfortable family journeys, luggage convenience, and highway rides.',
-    idealFor: ['Family Outings', 'Outstation Trips', 'Weekend Tours'],
-    image: suvMuvImg,
-    imageAlt: 'Representative photograph of a spacious family MUV vehicle',
-    bookingPreferenceOption: 'SUV / MUV',
+      'Spacious multi-utility vehicles with generous cabin room and luggage capacity for family trips and intercity travel.',
+    image: crystaImg,
+    imageAlt: 'Dnyanvi Mobility Solutions white Toyota Innova Crysta MUV',
+    bookingPreferenceOption: 'MUV (Innova Crysta / Ertiga)',
     whatsappMessage:
-      'Hello Dnyanvi Mobility Solutions, I would like to enquire about SUV & MUV Cars. Please share the available travel options and details.',
+      'Hello Dnyanvi Mobility Solutions, I would like to enquire about MUV (6 + 1 / 7 + 1 Seater AC). Please share availability and rates.',
+    showOnHomeGlance: true,
   },
   {
-    id: 'premium-luxury-cars',
-    title: 'Premium & Luxury Cars',
-    subtitle: 'Chauffeur-Driven Prestige',
+    id: 'premium-muv',
+    filterKey: 'MUV',
+    category: 'Premium MUV',
+    models: 'Innova Hycross / Crysta',
+    seatingCapacity: '6 + 1 / 7 + 1 Seater',
+    acDetails: 'AC',
     description:
-      'Executive luxury sedans curated for VIP guests, senior leadership travel, weddings, and milestone special occasions.',
-    idealFor: ['VIP Guests', 'Corporate Leadership', 'Special Occasions'],
-    image: premiumLuxuryImg,
-    imageAlt: 'Representative photograph of a premium executive luxury sedan',
-    bookingPreferenceOption: 'Premium / Luxury Car',
+      'Flagship Toyota Innova Hycross touring MPV offering whisper-quiet hybrid comfort for corporate delegations and long highway journeys.',
+    image: hycrossImg,
+    imageAlt: 'Dnyanvi Mobility Solutions white Toyota Innova Hycross Premium MUV',
+    bookingPreferenceOption: 'Premium MUV (Innova Hycross)',
     whatsappMessage:
-      'Hello Dnyanvi Mobility Solutions, I would like to enquire about Premium & Luxury Cars. Please share the available vehicle options and details.',
+      'Hello Dnyanvi Mobility Solutions, I would like to enquire about Premium MUV (Innova Hycross, 6 + 1 / 7 + 1 Seater AC). Please share availability and rates.',
   },
   {
-    id: 'toyota-innova-crysta-hycross',
-    title: 'Toyota Innova Crysta & Hycross',
-    subtitle: 'Signature Highway Touring',
+    id: 'suv',
+    filterKey: 'SUV',
+    category: 'SUV',
+    models: 'Toyota Fortuner',
+    seatingCapacity: '6 + 1 Seater',
+    acDetails: 'AC',
     description:
-      'Trusted long-distance MPVs admired for generous cabin space, smooth ride quality, and effortless comfort across highways and ghat roads.',
-    idealFor: ['Long Outstation', 'Pilgrimage Circuits', 'Corporate Delegations'],
-    image: innovaHycrossImg,
-    secondaryImage: innovaCrystaImg,
-    imageAlt: 'Representative photograph of Toyota Innova Hycross and Innova Crysta vehicles',
-    bookingPreferenceOption: 'Innova Crysta / Hycross',
+      'Commanding full-size SUV combining road presence, power and refined comfort for executive travel and premium tours.',
+    image: fortunerImg,
+    imageAlt: 'Dnyanvi Mobility Solutions white Toyota Fortuner SUV',
+    bookingPreferenceOption: 'SUV (Toyota Fortuner)',
     whatsappMessage:
-      'Hello Dnyanvi Mobility Solutions, I would like to enquire about Toyota Innova Crysta & Hycross. Please share the available travel options and details.',
+      'Hello Dnyanvi Mobility Solutions, I would like to enquire about Toyota Fortuner SUV (6 + 1 Seater AC). Please share availability and rates.',
+    showOnHomeGlance: true,
   },
   {
-    id: 'tempo-traveller-urbania',
-    title: 'Tempo Traveller & Urbania',
-    subtitle: 'Group & Family Expeditions',
+    id: 'luxury-sedan',
+    filterKey: 'Luxury',
+    category: 'Luxury Sedan',
+    models: 'Mercedes-Benz E220 / Luxury Fleet',
+    seatingCapacity: '4 + 1 Seater',
+    acDetails: 'AC',
     description:
-      'High-roof passenger vans including Force Tempo Traveller and Force Urbania options tailored for smooth group travel and family tours.',
-    idealFor: ['Group Pilgrimages', 'Family Reunions', 'Team Outings'],
+      'Chauffeur-driven executive luxury sedan tailored for VIP guests, senior corporate leadership and special occasions.',
+    image: mercedesImg,
+    imageAlt: 'Dnyanvi Mobility Solutions white Mercedes-Benz E220 luxury sedan',
+    bookingPreferenceOption: 'Luxury Sedan (Mercedes-Benz)',
+    whatsappMessage:
+      'Hello Dnyanvi Mobility Solutions, I would like to enquire about Luxury Sedan (Mercedes-Benz E220, 4 + 1 Seater AC). Please share availability and rates.',
+  },
+  {
+    id: 'tempo-traveller',
+    filterKey: 'Tempo Traveller',
+    category: 'Tempo Traveller',
+    models: 'Urbania / Tempo Traveller',
+    seatingCapacity: '10 / 13 / 16 / 17 Seater',
+    acDetails: 'AC / Non-AC',
+    description:
+      'Spacious high-roof vans designed for group outings, corporate team travel, family events and airport group transfers.',
     image: tempoTravellerImg,
-    imageAlt: 'Representative photograph of a Force Tempo Traveller touring van on a mountain highway',
+    imageAlt: 'Force Tempo Traveller group transport vehicle',
     bookingPreferenceOption: 'Tempo Traveller / Urbania',
     whatsappMessage:
-      'Hello Dnyanvi Mobility Solutions, I would like to enquire about Tempo Traveller & Urbania rentals. Please share the available options and details.',
+      'Hello Dnyanvi Mobility Solutions, I would like to enquire about Tempo Traveller / Urbania (10/13/16/17 Seater). Please share availability and rates.',
+    showOnHomeGlance: true,
   },
   {
-    id: 'mini-buses-luxury-coaches',
-    title: 'Mini Buses & Luxury Coaches',
-    subtitle: 'Large Group & Event Charters',
+    id: 'bus-coaches',
+    filterKey: 'Bus',
+    category: 'Bus & Coaches',
+    models: 'Mini Bus / Luxury Coach',
+    seatingCapacity: '35 / 43 / 45 / 49 Seater',
+    acDetails: 'AC / Non-AC',
     description:
-      'Coordinated mini buses and luxury passenger coaches for large wedding parties, institutional tours, conferences, and group retreats.',
-    idealFor: ['Wedding Guests', 'Corporate Events', 'Large Group Tours'],
+      'Large-capacity luxury coaches and buses for corporate conferences, employee transport, weddings and group charters.',
     image: luxuryCoachImg,
-    imageAlt: 'Representative photograph of a modern executive passenger coach bus',
+    imageAlt: 'Modern luxury passenger coach bus',
     bookingPreferenceOption: 'Mini Bus / Luxury Coach',
     whatsappMessage:
-      'Hello Dnyanvi Mobility Solutions, I would like to enquire about Mini Buses & Luxury Coaches. Please share the available travel options and details.',
+      'Hello Dnyanvi Mobility Solutions, I would like to enquire about Mini Bus / Luxury Coach (35/43/45/49 Seater). Please share availability and rates.',
   },
 ];

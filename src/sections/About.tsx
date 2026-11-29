@@ -1,107 +1,86 @@
-import { ArrowRight, Check } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Building2, Calendar, Car, MapPin } from 'lucide-react';
 import { BUSINESS } from '../config/business';
-import { Button } from '../components/Button';
-import { SectionHeading } from '../components/SectionHeading';
 import { ScrollReveal } from '../components/ScrollReveal';
+
+const STAT_ICON_MAP = {
+  calendar: Calendar,
+  car: Car,
+  'map-pin': MapPin,
+  building: Building2,
+} as const;
 
 export function About() {
   return (
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="relative bg-[#FAF9F6] py-16 sm:py-20 lg:py-28"
+      className="bg-white py-14 sm:py-18 lg:py-22"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Left: Editorial Copy */}
-          <ScrollReveal className="lg:col-span-6">
-            <SectionHeading
-              eyebrow={BUSINESS.about.eyebrow}
-              title={BUSINESS.about.heading}
-              align="left"
-            />
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+          {/* Left: Chauffeur Image matching reference */}
+          <ScrollReveal className="lg:col-span-5">
+            <div className="relative overflow-hidden rounded-[6px] border border-[#061727]/10 bg-[#061727] shadow-[0_18px_44px_rgba(6,23,39,0.12)]">
+              <img
+                src={BUSINESS.about.image}
+                alt={BUSINESS.about.imageAlt}
+                loading="lazy"
+                decoding="async"
+                width={1200}
+                height={896}
+                className="aspect-[4/3] w-full object-cover"
+              />
+            </div>
+          </ScrollReveal>
 
-            <div className="mt-6 space-y-4 text-base leading-relaxed text-[#4C5A69] sm:text-[1.0625rem]">
+          {/* Right: Editorial Copy & 4 Key Highlight Tiles */}
+          <ScrollReveal delay={0.08} className="lg:col-span-7">
+            <div className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.22em] text-[#AF702C]">
+              <span className="h-px w-7 bg-[#AF702C]" aria-hidden="true" />
+              <span>{BUSINESS.about.eyebrow}</span>
+            </div>
+
+            <h2
+              id="about-heading"
+              className="mt-2.5 font-serif text-3xl font-semibold text-[#061727] sm:text-4xl"
+            >
+              {BUSINESS.about.heading}
+            </h2>
+
+            <div className="mt-4 space-y-3 text-sm leading-relaxed text-[#4C5A69] sm:text-base">
               {BUSINESS.about.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
 
-            {/* Subtle Service Highlights */}
-            <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {BUSINESS.about.pillars.map((pillar) => (
-                <div
-                  key={pillar}
-                  className="flex items-center gap-2.5 rounded-[4px] border border-[#061727]/10 bg-white px-3.5 py-2.5 shadow-2xs"
-                >
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#AF702C]/15 text-[#AF702C]">
-                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                  </span>
-                  <span className="text-xs font-semibold uppercase tracking-[0.09em] text-[#061727]">
-                    {pillar}
-                  </span>
-                </div>
-              ))}
-            </div>
-
-            {/* Closing Statement */}
-            <blockquote className="mt-8 border-l-2 border-[#AF702C] bg-[#F1F3F5]/80 py-3.5 pl-5 pr-4 font-serif text-lg italic text-[#061727]">
-              “{BUSINESS.closingStatement}”
-            </blockquote>
-
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Button
-                href="#contact"
-                variant="navy"
-                size="lg"
-                rightIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
-              >
-                {BUSINESS.about.ctaLabel}
-              </Button>
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#AF702C]">
-                {BUSINESS.tagline}
-              </span>
-            </div>
-          </ScrollReveal>
-
-          {/* Right: Editorial Image */}
-          <ScrollReveal delay={0.12} className="lg:col-span-6">
-            <div className="relative">
-              {/* Architectural Gold Offset Border */}
-              <div
-                className="pointer-events-none absolute -bottom-4 -right-4 hidden h-full w-full rounded-[4px] border border-[#AF702C]/45 sm:block"
-                aria-hidden="true"
-              />
-
-              <div className="relative overflow-hidden rounded-[4px] bg-[#061727] shadow-[0_20px_50px_rgba(6,23,39,0.14)]">
-                <img
-                  src={BUSINESS.about.image}
-                  alt={BUSINESS.about.imageAlt}
-                  loading="lazy"
-                  decoding="async"
-                  width={1200}
-                  height={896}
-                  className="aspect-[4/3] w-full object-cover"
-                />
-                <div
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#061727]/65 via-transparent to-transparent"
-                  aria-hidden="true"
-                />
-
-                <div className="absolute bottom-5 left-5 right-5 flex flex-wrap items-end justify-between gap-3 rounded-[4px] border border-white/20 bg-[#061727]/85 px-5 py-4 backdrop-blur-sm">
-                  <div>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#DC9D55]">
-                      Based in Pashan, Pune
-                    </p>
-                    <p className="mt-1 font-serif text-lg font-medium text-white">
-                      {BUSINESS.name}
-                    </p>
+            {/* 4 Key Stat Tiles matching reference */}
+            <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {BUSINESS.about.stats.map((stat) => {
+                const Icon = STAT_ICON_MAP[stat.icon];
+                return (
+                  <div
+                    key={stat.label}
+                    className="flex flex-col items-center rounded-[5px] border border-[#061727]/12 bg-[#FAF9F6] px-3 py-4 text-center shadow-2xs"
+                  >
+                    <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-[4px] bg-[#061727]/5 text-[#AF702C]">
+                      <Icon className="h-4.5 w-4.5" aria-hidden="true" />
+                    </div>
+                    <p className="text-xs font-bold text-[#061727]">{stat.label}</p>
+                    <p className="mt-0.5 text-[11px] text-[#4C5A69]">{stat.subLabel}</p>
                   </div>
-                  <span className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-200">
-                    {BUSINESS.tagline}
-                  </span>
-                </div>
-              </div>
+                );
+              })}
+            </div>
+
+            <div className="mt-7">
+              <Link
+                to="/services-fleet"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-[4px] border border-[#AF702C]/40 bg-[#FAF6EE] px-5 py-2 text-xs font-bold uppercase tracking-[0.12em] text-[#AF702C] transition-colors hover:bg-[#AF702C] hover:text-white"
+              >
+                <span>{BUSINESS.about.ctaLabel}</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
             </div>
           </ScrollReveal>
         </div>

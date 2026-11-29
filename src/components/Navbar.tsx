@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, Phone, MessageCircle, ArrowRight } from 'lucide-react';
 import { BUSINESS, NAV_ITEMS } from '../config/business';
 import { Button } from './Button';
@@ -6,23 +7,20 @@ import { Button } from './Button';
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { pathname } = useLocation();
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 36 || document.documentElement.scrollTop > 36);
+      setScrolled(window.scrollY > 20 || document.documentElement.scrollTop > 20);
     };
     onScroll();
-    const rafId = requestAnimationFrame(onScroll);
-    const timerId = window.setTimeout(onScroll, 120);
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('hashchange', onScroll);
-    return () => {
-      cancelAnimationFrame(rafId);
-      window.clearTimeout(timerId);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('hashchange', onScroll);
-    };
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -39,70 +37,67 @@ export function Navbar() {
     };
   }, []);
 
-  const handleLinkClick = () => {
-    setMobileOpen(false);
-  };
-
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled || mobileOpen
-          ? 'bg-[#FAF9F6]/97 text-[#061727] shadow-[0_6px_28px_rgba(6,23,39,0.08)] backdrop-blur-md border-b border-[#061727]/10'
-          : 'bg-gradient-to-b from-[#061727]/85 via-[#061727]/55 to-transparent text-white'
+      className={`sticky top-0 inset-x-0 z-50 transition-all duration-300 bg-[#061727] text-white border-b ${
+        scrolled
+          ? 'border-[#DC9D55]/35 shadow-[0_8px_28px_rgba(6,23,39,0.32)]'
+          : 'border-[#DC9D55]/20'
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6 lg:px-8">
-        {/* Supplied Dnyanvi Mobility Solutions Logo */}
-        <a
-          href="#home"
-          onClick={handleLinkClick}
-          className="group flex shrink-0 items-center gap-3 focus-visible:outline-2 focus-visible:outline-[#AF702C] rounded-[4px]"
+        {/* Brand Logo */}
+        <Link
+          to="/"
+          className="group flex shrink-0 items-center gap-3 rounded-[4px] focus-visible:outline-2 focus-visible:outline-[#DC9D55]"
           aria-label={`${BUSINESS.name} — Home`}
         >
-          <div className="overflow-hidden rounded-[4px] bg-[#FDFDFD] px-2 py-1 shadow-xs ring-1 ring-[#061727]/10 transition-transform duration-200 group-hover:scale-[1.01]">
+          <div className="overflow-hidden rounded-[4px] bg-white px-2 py-1 shadow-xs transition-transform duration-200 group-hover:scale-[1.01]">
             <img
               src={BUSINESS.logo.src}
               alt={BUSINESS.logo.alt}
-              className="h-11 w-auto object-contain sm:h-12 md:h-13"
+              className="h-10 w-auto object-contain sm:h-11"
             />
           </div>
-        </a>
+        </Link>
 
-        {/* Desktop Navigation */}
-        <nav aria-label="Primary navigation" className="hidden items-center gap-6 xl:gap-8 lg:flex">
+        {/* Desktop Navigation — 3 Main Pages */}
+        <nav aria-label="Primary navigation" className="hidden items-center gap-8 lg:flex">
           {NAV_ITEMS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className={`relative py-1.5 text-[13px] font-semibold uppercase tracking-[0.11em] transition-colors duration-200 after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-0 after:bg-[#AF702C] after:transition-all after:duration-200 hover:after:w-full ${
-                scrolled
-                  ? 'text-[#061727]/85 hover:text-[#AF702C]'
-                  : 'text-white/90 hover:text-[#DC9D55]'
-              }`}
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.to === '/'}
+              className={({ isActive }) =>
+                `relative py-2 text-sm font-semibold tracking-wide transition-colors duration-200 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:bg-[#DC9D55] after:transition-all after:duration-200 ${
+                  isActive
+                    ? 'text-[#DC9D55] after:w-full'
+                    : 'text-slate-200 hover:text-[#DC9D55] after:w-0 hover:after:w-full'
+                }`
+              }
             >
               {item.label}
-            </a>
+            </NavLink>
           ))}
         </nav>
 
-        {/* Desktop Action & CTA */}
-        <div className="hidden items-center gap-3 lg:flex">
+        {/* Desktop Phone + CTA */}
+        <div className="hidden items-center gap-4 lg:flex">
           <a
             href={BUSINESS.phoneHref}
-            className={`hidden xl:inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide transition-colors ${
-              scrolled
-                ? 'text-[#061727]/80 hover:text-[#AF702C]'
-                : 'text-white/85 hover:text-[#DC9D55]'
-            }`}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-slate-200 transition-colors hover:text-[#DC9D55]"
             aria-label={`Call ${BUSINESS.phoneDisplay}`}
           >
-            <Phone className="h-3.5 w-3.5 text-[#AF702C]" aria-hidden="true" />
+            <Phone className="h-3.5 w-3.5 text-[#DC9D55]" aria-hidden="true" />
             <span>{BUSINESS.phoneDisplay}</span>
           </a>
 
-          <Button href="#booking" variant="primary" size="sm">
-            BOOK YOUR JOURNEY
-          </Button>
+          <Link
+            to="/contact#booking"
+            className="inline-flex min-h-[40px] items-center justify-center rounded-[4px] bg-[#AF702C] px-4 py-2 text-xs font-bold uppercase tracking-[0.12em] text-white shadow-sm transition-all duration-200 hover:bg-[#8D5313]"
+          >
+            Book Your Journey
+          </Link>
         </div>
 
         {/* Mobile Hamburger */}
@@ -112,11 +107,7 @@ export function Navbar() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation-drawer"
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className={`inline-flex h-11 w-11 items-center justify-center rounded-[4px] border transition-colors lg:hidden cursor-pointer ${
-            scrolled || mobileOpen
-              ? 'border-[#061727]/15 text-[#061727] hover:bg-[#061727]/5'
-              : 'border-white/25 bg-[#061727]/40 text-white hover:bg-[#061727]/70'
-          }`}
+          className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-white/25 bg-[#0E243A] text-white transition-colors hover:border-[#DC9D55] lg:hidden cursor-pointer"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -125,30 +116,37 @@ export function Navbar() {
       {/* Mobile Navigation Drawer */}
       <div
         id="mobile-navigation-drawer"
-        className={`overflow-hidden border-t border-[#061727]/10 bg-[#FAF9F6] text-[#061727] transition-all duration-300 lg:hidden ${
-          mobileOpen ? 'max-h-[540px] opacity-100' : 'max-h-0 opacity-0 pointer-events-none'
+        className={`overflow-hidden border-t border-white/10 bg-[#0E243A] text-white transition-all duration-300 lg:hidden ${
+          mobileOpen ? 'max-h-[460px] opacity-100' : 'max-h-0 opacity-0 pointer-events-none'
         }`}
       >
         <div className="mx-auto max-w-7xl space-y-4 px-4 py-5 sm:px-6">
           <nav aria-label="Mobile navigation" className="grid gap-1">
             {NAV_ITEMS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={handleLinkClick}
-                className="flex items-center justify-between rounded-[4px] px-3 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-[#061727] transition-colors hover:bg-[#061727]/5 hover:text-[#AF702C]"
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === '/'}
+                onClick={() => setMobileOpen(false)}
+                className={({ isActive }) =>
+                  `flex items-center justify-between rounded-[4px] px-3 py-3 text-sm font-semibold tracking-wide transition-colors ${
+                    isActive
+                      ? 'bg-[#061727] text-[#DC9D55]'
+                      : 'text-slate-100 hover:bg-[#061727]/60 hover:text-[#DC9D55]'
+                  }`
+                }
               >
                 <span>{item.label}</span>
-                <ArrowRight className="h-4 w-4 text-[#AF702C]" aria-hidden="true" />
-              </a>
+                <ArrowRight className="h-4 w-4 text-[#DC9D55]" aria-hidden="true" />
+              </NavLink>
             ))}
           </nav>
 
-          <div className="border-t border-[#061727]/10 pt-4 space-y-3">
+          <div className="space-y-3 border-t border-white/10 pt-4">
             <div className="grid grid-cols-2 gap-2.5">
               <Button
                 href={BUSINESS.phoneHref}
-                variant="outline"
+                variant="outlineLight"
                 size="sm"
                 leftIcon={<Phone className="h-3.5 w-3.5" aria-hidden="true" />}
                 className="w-full"
@@ -159,7 +157,7 @@ export function Navbar() {
                 href={BUSINESS.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                variant="navy"
+                variant="outlineLight"
                 size="sm"
                 leftIcon={<MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />}
                 className="w-full"
@@ -167,15 +165,13 @@ export function Navbar() {
                 WhatsApp
               </Button>
             </div>
-            <Button
-              href="#booking"
-              onClick={handleLinkClick}
-              variant="primary"
-              size="md"
-              className="w-full"
+            <Link
+              to="/contact#booking"
+              onClick={() => setMobileOpen(false)}
+              className="inline-flex min-h-[44px] w-full items-center justify-center rounded-[4px] bg-[#AF702C] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#8D5313]"
             >
-              BOOK YOUR JOURNEY
-            </Button>
+              Book Your Journey
+            </Link>
           </div>
         </div>
       </div>

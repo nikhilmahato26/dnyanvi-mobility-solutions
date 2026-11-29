@@ -1,10 +1,11 @@
 import logoImage from '../assets/branding/logo.webp';
-import heroImage from '../assets/branding/hero-sahyadri.webp';
+import heroBgImage from '../assets/branding/hero-sahyadri.webp';
+import heroVehicleImage from '../assets/fleet/WhatsApp Image 2026-11-28 at 22.10.48.jpeg';
 import aboutImage from '../assets/branding/about-chauffeur.webp';
 
 export interface NavItem {
   label: string;
-  href: string;
+  to: string;
 }
 
 export interface WhyChooseUsItem {
@@ -14,12 +15,9 @@ export interface WhyChooseUsItem {
   iconName:
     | 'user-check'
     | 'sparkles'
-    | 'badge-indian-rupee'
     | 'clock'
-    | 'shield-check'
-    | 'sliders-horizontal'
-    | 'headphones'
-    | 'compass';
+    | 'badge-indian-rupee'
+    | 'headphones';
 }
 
 export const BUSINESS = {
@@ -28,9 +26,9 @@ export const BUSINESS = {
   tagline: 'Travel Made Easy!',
   closingStatement:
     'Dnyanvi Mobility Solutions – Every Journey Deserves Comfort, Safety & Trust.',
-  phoneDisplay: '+91 9185097709',
+  phoneDisplay: '+91 91850 97709',
   phoneHref: 'tel:+919185097709',
-  whatsappDisplay: '+91 9185097709',
+  whatsappDisplay: '+91 91850 97709',
   whatsappNumber: '919185097709',
   whatsappHref: 'https://wa.me/919185097709',
   email: 'dnyanvimobilitysolutions@gmail.com',
@@ -38,127 +36,107 @@ export const BUSINESS = {
   address: {
     street: 'Sus - Pashan Rd, Near Datta Mandir',
     locality: 'Jai Bhavani Nagar, Pashan',
-    cityStatePin: 'Pune, Maharashtra 411021, India',
+    cityStatePin: 'Pune, Maharashtra - 411021, India',
+    shortCity: 'Pune, Maharashtra',
     full: 'Sus - Pashan Rd, Near Datta Mandir, Jai Bhavani Nagar, Pashan, Pune, Maharashtra 411021, India.',
   },
   mapsUrl: 'https://maps.app.goo.gl/q14TzuR8QFtDGUTx9',
   mapsEmbedUrl:
     'https://www.google.com/maps?q=Sus+-+Pashan+Rd,+Near+Datta+Mandir,+Jai+Bhavani+Nagar,+Pashan,+Pune,+Maharashtra+411021,+India&output=embed',
   hero: {
-    eyebrow: 'PREMIUM TRAVEL & MOBILITY SERVICES',
-    headlineLine1: 'EVERY JOURNEY',
-    headlineLine2: 'DESERVES COMFORT.',
+    eyebrow: 'PREMIUM CAR RENTAL & CORPORATE MOBILITY SOLUTIONS',
+    headlineLine1: 'Your Journey.',
+    headlineLine2: 'Our Responsibility.',
     supportingText:
-      'Discover reliable, comfortable and hassle-free travel with Dnyanvi Mobility Solutions. From local rides and airport transfers to outstation journeys, holiday packages and premium travel experiences.',
-    primaryCta: 'BOOK YOUR JOURNEY',
-    secondaryCta: 'EXPLORE OUR SERVICES',
-    highlights: [
-      'Local Travel',
-      'Airport Transfers',
-      'Outstation Journeys',
-      'Premium Vehicles',
+      'Reliable, Comfortable and Professional Transportation Solutions for Individuals, Families and Corporates.',
+    primaryCta: 'Book Your Journey',
+    secondaryCta: 'Get a Quote',
+    quickServices: [
+      { label: 'Airport Transfers', icon: 'plane', to: '/services-fleet#services' },
+      { label: 'Corporate Travel', icon: 'briefcase', to: '/services-fleet#services' },
+      { label: 'Local & City Travel', icon: 'car', to: '/services-fleet#services' },
+      { label: 'Outstation Travel', icon: 'route', to: '/services-fleet#services' },
+      { label: 'Group Transportation', icon: 'bus', to: '/services-fleet#services' },
     ],
-    image: heroImage,
+    bgImage: heroBgImage,
+    vehicleImage: heroVehicleImage,
     imageAlt:
-      'Midnight-navy touring SUV at twilight overlooking the misty Sahyadri mountain highway near Pune',
+      'Dnyanvi Mobility Solutions white Toyota Innova Hycross executive MPV at golden hour',
   },
   about: {
-    eyebrow: 'ABOUT DNYANVI MOBILITY SOLUTIONS',
-    heading: 'YOUR JOURNEY. OUR COMMITMENT.',
+    eyebrow: 'ABOUT US',
+    heading: 'Dnyanvi Mobility Solutions',
     paragraphs: [
-      'Dnyanvi Mobility Solutions offers reliable, comfortable and affordable car rental and travel solutions. We are committed to providing safe, convenient and hassle-free transportation for individuals, families and corporate customers.',
-      'From everyday city travel to airport transfers, outstation journeys, pilgrimage tours, holiday packages and premium travel arrangements, we aim to make every journey comfortable and convenient.',
+      'A Pune-based mobility company offering reliable, comfortable and professional car rental solutions for individuals, families and corporate clients.',
+      'From punctual airport transfers and flexible local city travel to intercity outstation journeys, group transportation and executive corporate mobility, every trip is backed by verified chauffeurs and well-maintained vehicles.',
     ],
-    pillars: [
-      'Individuals & Families',
-      'Corporate Customers',
-      'Local & Outstation',
-      'Pilgrimage & Holiday Tours',
+    stats: [
+      { label: 'Since Feb 2026', subLabel: 'Established', icon: 'calendar' },
+      { label: '30+ Vehicles', subLabel: 'Modern Fleet', icon: 'car' },
+      { label: 'Pune Based', subLabel: 'Pashan Office', icon: 'map-pin' },
+      { label: 'Individual & Corporate', subLabel: 'Clientele', icon: 'building' },
     ],
-    ctaLabel: 'GET IN TOUCH',
+    ctaLabel: 'Know More',
     image: aboutImage,
     imageAlt:
-      'Uniformed chauffeur opening the rear door of an executive sedan outside a sunlit sandstone porch in Pune',
+      'Uniformed chauffeur opening the door of a luxury sedan for a passenger in Pune',
+  },
+  corporateBanner: {
+    title: 'Corporate Mobility Solutions',
+    description:
+      'Reliable and flexible transportation for employee travel, business meetings and corporate events.',
+    ctaLabel: 'Enquire Now',
   },
   footerDescription:
-    'Reliable, comfortable and affordable car rental and travel solutions for individuals, families and corporate customers.',
+    'Premium Car Rental & Corporate Mobility Solutions in Pune for individuals, families, and corporate clients.',
   copyrightYear: 2026,
   seo: {
-    title: 'Dnyanvi Mobility Solutions | Car Rentals & Travel Services in Pune',
+    title: 'Dnyanvi Mobility Solutions | Car Rentals & Corporate Mobility in Pune',
     description:
-      'Dnyanvi Mobility Solutions offers local car rentals, airport transfers, outstation travel, holiday packages, pilgrimage tours, premium car rentals and corporate travel services in Pune.',
+      'Dnyanvi Mobility Solutions offers Airport Transfers, Corporate & Business Travel, Local & City Travel, Outstation & Intercity Travel, Group Transportation, and Premium & Luxury Car Rentals in Pune.',
     canonicalPlaceholder: 'https://dnyanvimobilitysolutions.example.com/',
   },
   logo: {
     src: logoImage,
-    alt: 'Dnyanvi Mobility Solutions — People, Places, Possibilities — Travel Made Easy logo',
+    alt: 'Dnyanvi Mobility Solutions logo',
   },
 } as const;
 
 export const NAV_ITEMS: NavItem[] = [
-  { label: 'Home', href: '#home' },
-  { label: 'About Us', href: '#about' },
-  { label: 'Our Services', href: '#services' },
-  { label: 'Fleet', href: '#fleet' },
-  { label: 'Destinations', href: '#destinations' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', to: '/' },
+  { label: 'Services & Fleet', to: '/services-fleet' },
+  { label: 'Contact', to: '/contact' },
 ];
 
 export const WHY_CHOOSE_US: WhyChooseUsItem[] = [
   {
     id: 'chauffeurs',
-    title: 'Professional & Verified Chauffeurs',
-    description:
-      'Professional and verified chauffeurs for your travel requirements.',
+    title: 'Verified Chauffeurs',
+    description: 'Uniformed, experienced and background-verified drivers.',
     iconName: 'user-check',
   },
   {
     id: 'maintained-vehicles',
-    title: 'Clean and Well-Maintained Vehicles',
-    description:
-      'Clean and well-maintained vehicles for comfortable journeys.',
+    title: 'Well-Maintained Vehicles',
+    description: 'Clean, sanitized and regularly serviced fleet.',
     iconName: 'sparkles',
   },
   {
-    id: 'pricing',
-    title: 'Affordable & Competitive Pricing',
-    description:
-      'Travel options designed with affordable and competitive pricing in mind.',
-    iconName: 'badge-indian-rupee',
-  },
-  {
     id: 'punctuality',
-    title: 'On-Time Pickup & Drop',
-    description:
-      'Transportation services focused on timely pickup and drop arrangements.',
+    title: 'On-Time Service',
+    description: 'Punctual pickups for flights, meetings and schedules.',
     iconName: 'clock',
   },
   {
-    id: 'safety-comfort',
-    title: 'Safe and Comfortable Journeys',
-    description:
-      'Travel experiences centered around passenger comfort and safety.',
-    iconName: 'shield-check',
-  },
-  {
-    id: 'flexible-packages',
-    title: 'Flexible Travel Packages',
-    description:
-      'Flexible travel arrangements for different travel requirements.',
-    iconName: 'sliders-horizontal',
+    id: 'pricing',
+    title: 'Transparent Billing',
+    description: 'Clear pricing with zero hidden surprises.',
+    iconName: 'badge-indian-rupee',
   },
   {
     id: 'personalized-support',
-    title: 'Personalized Customer Support',
-    description:
-      'Personalized assistance to help plan and organize your journeys.',
+    title: 'Dedicated Support',
+    description: 'Direct assistance on call and WhatsApp whenever needed.',
     iconName: 'headphones',
-  },
-  {
-    id: 'reliable-transport',
-    title: 'Reliable Transportation Services',
-    description:
-      'Transportation solutions for individuals, families and corporate customers.',
-    iconName: 'compass',
   },
 ];

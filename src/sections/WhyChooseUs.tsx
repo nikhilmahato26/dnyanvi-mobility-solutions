@@ -1,26 +1,19 @@
 import {
   BadgeIndianRupee,
   Clock,
-  Compass,
   Headphones,
-  ShieldCheck,
-  SlidersHorizontal,
   Sparkles,
   UserCheck,
 } from 'lucide-react';
 import { WHY_CHOOSE_US, type WhyChooseUsItem } from '../config/business';
-import { SectionHeading } from '../components/SectionHeading';
 import { ScrollReveal } from '../components/ScrollReveal';
 
-const ICON_MAP: Record<WhyChooseUsItem['iconName'], typeof ShieldCheck> = {
+const ICON_MAP: Record<WhyChooseUsItem['iconName'], typeof UserCheck> = {
   'user-check': UserCheck,
   sparkles: Sparkles,
-  'badge-indian-rupee': BadgeIndianRupee,
   clock: Clock,
-  'shield-check': ShieldCheck,
-  'sliders-horizontal': SlidersHorizontal,
+  'badge-indian-rupee': BadgeIndianRupee,
   headphones: Headphones,
-  compass: Compass,
 };
 
 export function WhyChooseUs() {
@@ -28,36 +21,36 @@ export function WhyChooseUs() {
     <section
       id="why-choose-us"
       aria-labelledby="why-choose-heading"
-      className="relative overflow-hidden bg-[#061727] py-16 text-white sm:py-20 lg:py-28"
+      className="border-t border-[#061727]/8 bg-[#FAF9F6] py-14 sm:py-18"
     >
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-px gold-hairline opacity-60"
-        aria-hidden="true"
-      />
-
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
-          <SectionHeading
-            eyebrow="WHY CHOOSE DNYANVI MOBILITY SOLUTIONS"
-            title="COMFORT. SAFETY. TRUST."
-            description="Every detail of our service is thoughtfully aligned around passenger peace of mind, punctual coordination, and dependable vehicles."
-            theme="dark"
-          />
+          <div className="text-center">
+            <h2
+              id="why-choose-heading"
+              className="font-serif text-3xl font-semibold text-[#061727] sm:text-4xl"
+            >
+              Why Choose Us?
+            </h2>
+            <p className="mx-auto mt-2.5 max-w-2xl text-sm text-[#4C5A69] sm:text-base">
+              Dependable travel backed by verified chauffeurs, clean vehicles and transparent service.
+            </p>
+          </div>
         </ScrollReveal>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-6">
+        <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5 lg:gap-5">
           {WHY_CHOOSE_US.map((item, index) => {
             const Icon = ICON_MAP[item.iconName];
             return (
-              <ScrollReveal key={item.id} delay={(index % 4) * 0.05}>
-                <div className="group flex h-full flex-col rounded-[4px] border border-white/10 bg-[#0E243A]/75 p-6 transition-all duration-300 hover:border-[#DC9D55]/50 hover:bg-[#142A40]">
-                  <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-[4px] border border-[#DC9D55]/35 bg-[#061727] text-[#DC9D55] transition-colors group-hover:bg-[#AF702C] group-hover:text-white">
+              <ScrollReveal key={item.id} delay={index * 0.04}>
+                <div className="flex h-full flex-col items-center rounded-[6px] border border-[#061727]/10 bg-white p-5 text-center shadow-[0_2px_14px_rgba(6,23,39,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#AF702C]/45">
+                  <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-[#DC9D55]/35 bg-[#FAF6EE] text-[#AF702C]">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
-                  <h3 className="font-serif text-lg font-semibold leading-snug text-white">
+                  <h3 className="font-serif text-base font-semibold leading-snug text-[#061727]">
                     {item.title}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#4C5A69]">
                     {item.description}
                   </p>
                 </div>
@@ -66,11 +59,6 @@ export function WhyChooseUs() {
           })}
         </div>
       </div>
-
-      <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-px gold-hairline opacity-60"
-        aria-hidden="true"
-      />
     </section>
   );
 }
