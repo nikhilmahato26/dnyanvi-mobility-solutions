@@ -1,11 +1,17 @@
+import { useCallback, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { BUSINESS } from '../config/business';
 import { Layout } from '../components/Layout';
+import type { BookingPrefill } from '../components/BookingForm';
 import { Hero } from '../sections/Hero';
 import { About } from '../sections/About';
+import { Services } from '../sections/Services';
 import { WhyChooseUs } from '../sections/WhyChooseUs';
 import { FleetGlance } from '../sections/FleetGlance';
 import { CorporateBanner } from '../sections/CorporateBanner';
+import { Contact } from '../sections/Contact';
+import { Booking } from '../sections/Booking';
+import { Location } from '../sections/Location';
 
 const LOCAL_BUSINESS_JSON_LD = {
   '@context': 'https://schema.org',
@@ -28,6 +34,25 @@ const LOCAL_BUSINESS_JSON_LD = {
 };
 
 export function Home() {
+  const [bookingPrefill, setBookingPrefill] = useState<BookingPrefill | undefined>(
+    undefined
+  );
+
+  const scrollToBooking = useCallback(() => {
+    const el = document.getElementById('booking');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, []);
+
+  const handleSelectServiceForBooking = useCallback(
+    (travelType: string) => {
+      setBookingPrefill({ travelType, nonce: Date.now() });
+      scrollToBooking();
+    },
+    [scrollToBooking]
+  );
+
   return (
     <>
       <Helmet>
@@ -52,9 +77,17 @@ export function Home() {
       <Layout>
         <Hero />
         <About />
-        <WhyChooseUs />
+        <Services onSelectServiceForBooking={handleSelectServiceForBooking} />
         <FleetGlance />
-        <CorporateBanner />
+        <WhyChooseUs />
+        <CorporateBanner
+          onEnquireClick={() =>
+            handleSelectServiceForBooking('Corporate & Business Travel')
+          }
+        />
+        <Contact showHeading />
+        <Booking prefill={bookingPrefill} />
+        <Location />
       </Layout>
     </>
   );

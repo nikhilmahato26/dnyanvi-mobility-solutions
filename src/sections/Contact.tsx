@@ -1,111 +1,98 @@
-import { Mail, MapPin, MessageCircle, Navigation, Phone } from 'lucide-react';
+import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { BUSINESS } from '../config/business';
-import { SectionHeading } from '../components/SectionHeading';
-import { ContactCard } from '../components/ContactCard';
-import { Button } from '../components/Button';
 import { ScrollReveal } from '../components/ScrollReveal';
 
-export function Contact() {
+interface ContactProps {
+  showHeading?: boolean;
+}
+
+export function Contact({ showHeading = true }: ContactProps) {
   return (
     <section
       id="contact"
-      aria-labelledby="contact-heading"
-      className="border-t border-[#061727]/8 bg-[#FAF9F6] py-16 sm:py-20 lg:py-24"
+      aria-labelledby={showHeading ? 'contact-heading' : undefined}
+      aria-label={showHeading ? undefined : 'Direct contact options'}
+      className="border-t border-[#061727]/10 bg-white py-12 sm:py-14"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <ScrollReveal>
-          <SectionHeading
-            eyebrow="CONTACT US"
-            title="LET'S MAKE YOUR NEXT JOURNEY EASY"
-            description="Reach out by phone, WhatsApp, or email for local rides, airport transfers, outstation tours, luxury rentals, and corporate mobility."
-          />
-        </ScrollReveal>
-
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-          <ScrollReveal delay={0}>
-            <ContactCard
-              icon={<Phone className="h-5 w-5" aria-hidden="true" />}
-              label="Call Us"
-              value={BUSINESS.phoneDisplay}
-              href={BUSINESS.phoneHref}
-              actionLabel="CALL NOW"
-            />
+        {showHeading && (
+          <ScrollReveal>
+            <div className="mb-9 text-center">
+              <div className="inline-flex items-center justify-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.22em] text-[#AF702C]">
+                <span className="h-px w-7 bg-[#AF702C]" aria-hidden="true" />
+                <span>CONTACT US</span>
+                <span className="h-px w-7 bg-[#AF702C]" aria-hidden="true" />
+              </div>
+              <h2
+                id="contact-heading"
+                className="mt-2.5 font-serif text-3xl font-semibold text-[#061727] sm:text-4xl"
+              >
+                Get in Touch &amp; Book Your Journey
+              </h2>
+              <p className="mx-auto mt-2.5 max-w-2xl text-sm text-[#4C5A69] sm:text-base">
+                Connect directly via call, WhatsApp, or email, or share your travel enquiry below.
+              </p>
+            </div>
           </ScrollReveal>
+        )}
 
-          <ScrollReveal delay={0.05}>
-            <ContactCard
-              icon={<MessageCircle className="h-5 w-5" aria-hidden="true" />}
-              label="WhatsApp"
-              value={BUSINESS.whatsappDisplay}
-              href={BUSINESS.whatsappHref}
-              external
-              actionLabel="WHATSAPP US"
-            />
-          </ScrollReveal>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <a
+            href={BUSINESS.phoneHref}
+            className="group flex flex-col items-center rounded-[6px] border border-[#061727]/12 bg-[#FAF9F6] p-5 text-center transition-all hover:border-[#AF702C] hover:bg-white"
+          >
+            <Phone className="h-6 w-6 text-[#AF702C]" aria-hidden="true" />
+            <p className="mt-2.5 text-xs font-bold uppercase tracking-[0.14em] text-[#061727]">
+              Call Us
+            </p>
+            <p className="mt-1 text-sm font-semibold text-[#4C5A69] group-hover:text-[#AF702C]">
+              {BUSINESS.phoneDisplay}
+            </p>
+          </a>
 
-          <ScrollReveal delay={0.1}>
-            <ContactCard
-              icon={<Mail className="h-5 w-5" aria-hidden="true" />}
-              label="Email"
-              value={BUSINESS.email}
-              href={BUSINESS.emailHref}
-              actionLabel="SEND EMAIL"
-            />
-          </ScrollReveal>
+          <a
+            href={BUSINESS.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex flex-col items-center rounded-[6px] border border-[#061727]/12 bg-[#FAF9F6] p-5 text-center transition-all hover:border-[#AF702C] hover:bg-white"
+          >
+            <MessageCircle className="h-6 w-6 text-[#25D366]" aria-hidden="true" />
+            <p className="mt-2.5 text-xs font-bold uppercase tracking-[0.14em] text-[#061727]">
+              WhatsApp Us
+            </p>
+            <p className="mt-1 text-sm font-semibold text-[#4C5A69] group-hover:text-[#AF702C]">
+              {BUSINESS.whatsappDisplay}
+            </p>
+          </a>
 
-          <ScrollReveal delay={0.15}>
-            <ContactCard
-              icon={<MapPin className="h-5 w-5" aria-hidden="true" />}
-              label="Pashan, Pune"
-              value={`${BUSINESS.address.street}, ${BUSINESS.address.locality}`}
-              href={BUSINESS.mapsUrl}
-              external
-              actionLabel="GET DIRECTIONS"
-            />
-          </ScrollReveal>
+          <a
+            href={BUSINESS.emailHref}
+            className="group flex flex-col items-center rounded-[6px] border border-[#061727]/12 bg-[#FAF9F6] p-5 text-center transition-all hover:border-[#AF702C] hover:bg-white"
+          >
+            <Mail className="h-6 w-6 text-[#AF702C]" aria-hidden="true" />
+            <p className="mt-2.5 text-xs font-bold uppercase tracking-[0.14em] text-[#061727]">
+              Email Us
+            </p>
+            <p className="mt-1 text-xs font-semibold text-[#4C5A69] group-hover:text-[#AF702C] sm:text-[13px]">
+              dnyanvimobilitysolutions<wbr />@gmail.com
+            </p>
+          </a>
+
+          <a
+            href={BUSINESS.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex flex-col items-center rounded-[6px] border border-[#061727]/12 bg-[#FAF9F6] p-5 text-center transition-all hover:border-[#AF702C] hover:bg-white"
+          >
+            <MapPin className="h-6 w-6 text-[#AF702C]" aria-hidden="true" />
+            <p className="mt-2.5 text-xs font-bold uppercase tracking-[0.14em] text-[#061727]">
+              Our Office
+            </p>
+            <p className="mt-1 text-sm font-semibold text-[#4C5A69] group-hover:text-[#AF702C]">
+              {BUSINESS.address.shortCity}
+            </p>
+          </a>
         </div>
-
-        {/* Direct Action Bar */}
-        <ScrollReveal delay={0.18}>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-3.5 rounded-[4px] border border-[#AF702C]/30 bg-white p-6 shadow-xs">
-            <Button
-              href={BUSINESS.phoneHref}
-              variant="navy"
-              size="md"
-              leftIcon={<Phone className="h-4 w-4" aria-hidden="true" />}
-            >
-              CALL NOW
-            </Button>
-            <Button
-              href={BUSINESS.whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="primary"
-              size="md"
-              leftIcon={<MessageCircle className="h-4 w-4" aria-hidden="true" />}
-            >
-              WHATSAPP US
-            </Button>
-            <Button
-              href={BUSINESS.emailHref}
-              variant="outline"
-              size="md"
-              leftIcon={<Mail className="h-4 w-4" aria-hidden="true" />}
-            >
-              SEND EMAIL
-            </Button>
-            <Button
-              href={BUSINESS.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="outline"
-              size="md"
-              leftIcon={<Navigation className="h-4 w-4" aria-hidden="true" />}
-            >
-              GET DIRECTIONS
-            </Button>
-          </div>
-        </ScrollReveal>
       </div>
     </section>
   );
