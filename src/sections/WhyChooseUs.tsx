@@ -1,18 +1,18 @@
 import {
-  BadgeIndianRupee,
+  CarFront,
   Clock,
   Headphones,
-  Sparkles,
-  UserCheck,
+  IndianRupee,
+  ShieldCheck,
 } from 'lucide-react';
 import { WHY_CHOOSE_US, type WhyChooseUsItem } from '../config/business';
 import { ScrollReveal } from '../components/ScrollReveal';
 
-const ICON_MAP: Record<WhyChooseUsItem['iconName'], typeof UserCheck> = {
-  'user-check': UserCheck,
-  sparkles: Sparkles,
+const ICON_MAP: Record<WhyChooseUsItem['iconName'], typeof ShieldCheck> = {
+  'user-check': ShieldCheck,
+  sparkles: CarFront,
   clock: Clock,
-  'badge-indian-rupee': BadgeIndianRupee,
+  'badge-indian-rupee': IndianRupee,
   headphones: Headphones,
 };
 
@@ -21,38 +21,31 @@ export function WhyChooseUs() {
     <section
       id="why-choose-us"
       aria-labelledby="why-choose-heading"
-      className="border-t border-[#061727]/8 bg-[#FAF9F6] py-14 sm:py-18"
+      className="scroll-mt-20 border-t border-[#061727]/8 bg-[#FAF9F6] py-14 sm:py-16"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
-          <div className="text-center">
-            <h2
-              id="why-choose-heading"
-              className="font-serif text-3xl font-semibold text-[#061727] sm:text-4xl"
-            >
-              Why Choose Us?
-            </h2>
-            <p className="mx-auto mt-2.5 max-w-2xl text-sm text-[#4C5A69] sm:text-base">
-              Dependable travel backed by verified chauffeurs, clean vehicles and transparent service.
-            </p>
-          </div>
+          <h2
+            id="why-choose-heading"
+            className="text-center font-serif text-3xl font-bold text-[#061727] sm:text-4xl"
+          >
+            Why Choose Us?
+          </h2>
         </ScrollReveal>
 
-        <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5 lg:gap-5">
+        <div className="mt-9 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5 lg:gap-5">
           {WHY_CHOOSE_US.map((item, index) => {
             const Icon = ICON_MAP[item.iconName];
             return (
               <ScrollReveal key={item.id} delay={index * 0.04}>
-                <div className="flex h-full flex-col items-center rounded-[6px] border border-[#061727]/10 bg-white p-5 text-center shadow-[0_2px_14px_rgba(6,23,39,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#AF702C]/45">
-                  <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-[#DC9D55]/35 bg-[#FAF6EE] text-[#AF702C]">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </div>
-                  <h3 className="font-serif text-base font-semibold leading-snug text-[#061727]">
+                <div className="flex h-full flex-col items-center justify-center rounded-[10px] border border-[#061727]/8 bg-white px-4 py-6 text-center shadow-[0_3px_16px_rgba(6,23,39,0.05)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#AF702C]/45 hover:shadow-[0_10px_24px_rgba(6,23,39,0.08)]">
+                  <Icon
+                    className="h-9 w-9 text-[#B5782C] stroke-[1.75]"
+                    aria-hidden="true"
+                  />
+                  <h3 className="mt-3.5 text-sm font-bold leading-snug text-[#061727] sm:text-[15px]">
                     {item.title}
                   </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#4C5A69]">
-                    {item.description}
-                  </p>
                 </div>
               </ScrollReveal>
             );

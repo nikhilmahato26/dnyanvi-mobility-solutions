@@ -23,28 +23,28 @@ export function Fleet({ onSelectVehicleForBooking }: FleetProps) {
     <section
       id="fleet"
       aria-labelledby="fleet-heading"
-      className="border-t border-[#061727]/10 bg-white py-14 sm:py-18 lg:py-22"
+      className="scroll-mt-20 border-t border-[#061727]/10 bg-white py-14 sm:py-18 lg:py-22"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
           <div className="mx-auto max-w-3xl text-center">
             <h2
               id="fleet-heading"
-              className="font-serif text-3xl font-semibold text-[#061727] sm:text-4xl"
+              className="font-serif text-3xl font-bold text-[#061727] sm:text-4xl"
             >
               Our Fleet
             </h2>
-            <p className="mt-3 text-sm text-[#4C5A69] sm:text-base">
-              A wide range of well-maintained vehicles with seating capacity and AC/Non-AC options for every travel requirement.
+            <p className="mt-2.5 text-sm text-[#4C5A69] sm:text-base">
+              A wide range of well-maintained vehicles for every travel requirement.
             </p>
           </div>
         </ScrollReveal>
 
-        {/* Category Filter Tabs matching reference */}
+        {/* Pill Filter Bar matching Reference */}
         <div
           role="tablist"
           aria-label="Filter vehicles by category"
-          className="mt-8 flex flex-wrap items-center justify-center gap-2"
+          className="mt-8 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3"
         >
           {FLEET_FILTERS.map((filter) => {
             const active = activeFilter === filter;
@@ -55,10 +55,10 @@ export function Fleet({ onSelectVehicleForBooking }: FleetProps) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveFilter(filter)}
-                className={`rounded-[4px] px-4 py-2 text-xs font-bold uppercase tracking-[0.1em] transition-all cursor-pointer border ${
+                className={`min-h-[40px] rounded-[8px] px-5 py-2 text-xs font-bold tracking-wide transition-all duration-200 cursor-pointer border sm:text-[13px] ${
                   active
-                    ? 'border-[#AF702C] bg-[#AF702C] text-white shadow-xs'
-                    : 'border-[#061727]/15 bg-[#FAF9F6] text-[#061727] hover:border-[#AF702C] hover:text-[#AF702C]'
+                    ? 'border-[#B67628] bg-gradient-to-b from-[#CF8E3B] to-[#AD6D22] text-white shadow-[0_4px_12px_rgba(175,112,44,0.28)]'
+                    : 'border-[#061727]/10 bg-white text-[#061727] shadow-[0_2px_8px_rgba(6,23,39,0.05)] hover:border-[#AF702C]/50 hover:text-[#AF702C]'
                 }`}
               >
                 {filter}
@@ -67,8 +67,8 @@ export function Fleet({ onSelectVehicleForBooking }: FleetProps) {
           })}
         </div>
 
-        {/* Fleet Cards Grid */}
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+        {/* 3x2 Fleet Cards Grid */}
+        <div className="mt-9 grid gap-6 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3 lg:gap-7">
           {visibleFleet.map((fleet) => (
             <FleetCard
               key={fleet.id}

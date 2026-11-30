@@ -6,8 +6,8 @@ import type { BookingPrefill } from '../components/BookingForm';
 import { Hero } from '../sections/Hero';
 import { About } from '../sections/About';
 import { Services } from '../sections/Services';
+import { Fleet } from '../sections/Fleet';
 import { WhyChooseUs } from '../sections/WhyChooseUs';
-import { FleetGlance } from '../sections/FleetGlance';
 import { CorporateBanner } from '../sections/CorporateBanner';
 import { Contact } from '../sections/Contact';
 import { Booking } from '../sections/Booking';
@@ -53,6 +53,14 @@ export function Home() {
     [scrollToBooking]
   );
 
+  const handleSelectVehicleForBooking = useCallback(
+    (vehiclePreference: string) => {
+      setBookingPrefill({ vehiclePreference, nonce: Date.now() });
+      scrollToBooking();
+    },
+    [scrollToBooking]
+  );
+
   return (
     <>
       <Helmet>
@@ -78,7 +86,7 @@ export function Home() {
         <Hero />
         <About />
         <Services onSelectServiceForBooking={handleSelectServiceForBooking} />
-        <FleetGlance />
+        <Fleet onSelectVehicleForBooking={handleSelectVehicleForBooking} />
         <WhyChooseUs />
         <CorporateBanner
           onEnquireClick={() =>
