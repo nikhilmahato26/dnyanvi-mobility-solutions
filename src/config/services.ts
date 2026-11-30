@@ -2,8 +2,8 @@ import airportImg from './../assets/services/service-airport.webp';
 import corporateImg from './../assets/services/service-corporate.webp';
 import cityImg from './../assets/services/service-city.webp';
 import outstationImg from './../assets/services/service-outstation.webp';
-import groupImg from './../assets/fleet/tempo-traveller.webp';
-import luxuryImg from './../assets/fleet/WhatsApp Image 2026-11-28 at 22.10.46.jpeg';
+import groupImg from './../assets/services/service-group.webp';
+import luxuryImg from './../assets/services/service-luxury.webp';
 
 export type ServiceIconName =
   | 'plane'
@@ -93,7 +93,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       'Tempo Travellers, Urbania and buses for group travel, corporate events and family outings.',
     image: groupImg,
-    imageAlt: 'Spacious Force Tempo Traveller van for comfortable group travel',
+    imageAlt: 'Group of travelers smiling beside a white Tempo Traveller at a scenic Western Ghats mountain viewpoint',
     iconName: 'bus',
     bookingTypeOption: 'Group Transportation',
     whatsappMessage:
@@ -107,7 +107,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       'Executive and luxury vehicles for business travel, VIP guests and special occasions.',
     image: luxuryImg,
-    imageAlt: 'Dnyanvi Mobility Solutions white Mercedes-Benz E220 executive luxury sedan',
+    imageAlt: 'Executive passenger seated comfortably in a chauffeur-driven black luxury sedan cruising along a tree-lined avenue',
     iconName: 'crown',
     bookingTypeOption: 'Premium & Luxury Car Rentals',
     whatsappMessage:

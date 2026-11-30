@@ -9,7 +9,7 @@ export type FleetFilterKey =
   | 'All Vehicles'
   | 'Sedan'
   | 'MUV'
-  | 'SUV'
+  | 'Premium SUV'
   | 'Tempo Traveller'
   | 'Bus';
 
@@ -17,7 +17,7 @@ export const FLEET_FILTERS: FleetFilterKey[] = [
   'All Vehicles',
   'Sedan',
   'MUV',
-  'SUV',
+  'Premium SUV',
   'Tempo Traveller',
   'Bus',
 ];
@@ -77,16 +77,16 @@ export const FLEET_CATEGORIES: FleetCategory[] = [
   },
   {
     id: 'suv',
-    filterKey: 'SUV',
-    category: 'SUV',
+    filterKey: 'Premium SUV',
+    category: 'Premium SUV',
     models: 'Toyota Fortuner',
     seatingCapacity: '6 + 1 Seater',
     acDetails: 'AC',
     image: fortunerImg,
-    imageAlt: 'Dnyanvi Mobility Solutions white Toyota Fortuner SUV',
-    bookingPreferenceOption: 'SUV (Toyota Fortuner)',
+    imageAlt: 'Dnyanvi Mobility Solutions white Toyota Fortuner Premium SUV',
+    bookingPreferenceOption: 'Premium SUV (Toyota Fortuner)',
     whatsappMessage:
-      'Hello Dnyanvi Mobility Solutions, I would like to enquire about SUV (Toyota Fortuner, 6 + 1 Seater AC). Please share availability and rates.',
+      'Hello Dnyanvi Mobility Solutions, I would like to enquire about Premium SUV (Toyota Fortuner, 6 + 1 Seater AC). Please share availability and rates.',
   },
   {
     id: 'tempo-traveller',

@@ -84,10 +84,10 @@ export function Home() {
 
       <Layout>
         <Hero />
+        <WhyChooseUs />
         <About />
         <Services onSelectServiceForBooking={handleSelectServiceForBooking} />
         <Fleet onSelectVehicleForBooking={handleSelectVehicleForBooking} />
-        <WhyChooseUs />
         <CorporateBanner
           onEnquireClick={() =>
             handleSelectServiceForBooking('Corporate & Business Travel')
