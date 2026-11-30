@@ -30,6 +30,7 @@ export const VEHICLE_PREFERENCE_OPTIONS = [
   'Sedan (Dzire / Etios)',
   'MUV (Innova Crysta / Ertiga)',
   'Premium MUV (Innova Hycross)',
+  'SUV (Toyota Rumion / Ertiga)',
   'Premium SUV (Toyota Fortuner)',
   'Luxury Sedan (Mercedes-Benz)',
   'Tempo Traveller / Urbania',

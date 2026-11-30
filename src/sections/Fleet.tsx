@@ -67,14 +67,18 @@ export function Fleet({ onSelectVehicleForBooking }: FleetProps) {
           })}
         </div>
 
-        {/* 3x2 Fleet Cards Grid */}
-        <div className="mt-9 grid gap-6 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3 lg:gap-7">
+        {/* Centered 3-column Wrap Grid (balances 7 cards & filtered subsets cleanly) */}
+        <div className="mt-9 flex flex-wrap justify-center gap-6 lg:mt-10 lg:gap-7">
           {visibleFleet.map((fleet) => (
-            <FleetCard
+            <div
               key={fleet.id}
-              fleet={fleet}
-              onSelectVehicle={onSelectVehicleForBooking}
-            />
+              className="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-18.7px)]"
+            >
+              <FleetCard
+                fleet={fleet}
+                onSelectVehicle={onSelectVehicleForBooking}
+              />
+            </div>
           ))}
         </div>
       </div>

@@ -1,6 +1,7 @@
 import dzireImg from '../assets/fleet/WhatsApp Image 2026-11-28 at 22.10.47.jpeg';
 import crystaImg from '../assets/fleet/WhatsApp Image 2026-11-28 at 22.10.47 (2).jpeg';
 import hycrossImg from '../assets/fleet/WhatsApp Image 2026-11-28 at 22.10.48.jpeg';
+import suvBrandImg from '../assets/fleet/suv-brand-plate.webp';
 import fortunerImg from '../assets/fleet/WhatsApp Image 2026-11-28 at 22.10.47 (1).jpeg';
 import tempoTravellerImg from '../assets/fleet/tempo-traveller.webp';
 import luxuryCoachImg from '../assets/fleet/luxury-coach.webp';
@@ -9,6 +10,7 @@ export type FleetFilterKey =
   | 'All Vehicles'
   | 'Sedan'
   | 'MUV'
+  | 'SUV'
   | 'Premium SUV'
   | 'Tempo Traveller'
   | 'Bus';
@@ -17,6 +19,7 @@ export const FLEET_FILTERS: FleetFilterKey[] = [
   'All Vehicles',
   'Sedan',
   'MUV',
+  'SUV',
   'Premium SUV',
   'Tempo Traveller',
   'Bus',
@@ -74,6 +77,19 @@ export const FLEET_CATEGORIES: FleetCategory[] = [
     bookingPreferenceOption: 'Premium MUV (Innova Hycross)',
     whatsappMessage:
       'Hello Dnyanvi Mobility Solutions, I would like to enquire about Premium MUV (Innova Crysta / Hycross, 6 + 1 / 7 + 1 Seater AC). Please share availability and rates.',
+  },
+  {
+    id: 'suv-standard',
+    filterKey: 'SUV',
+    category: 'SUV',
+    models: 'Toyota Rumion / Ertiga',
+    seatingCapacity: '6 + 1 / 7 + 1 Seater',
+    acDetails: 'AC',
+    image: suvBrandImg,
+    imageAlt: 'Dnyanvi Mobility Solutions white SUV with Dnyanvi Mobility brand logo plate',
+    bookingPreferenceOption: 'SUV (Toyota Rumion / Ertiga)',
+    whatsappMessage:
+      'Hello Dnyanvi Mobility Solutions, I would like to enquire about SUV (Toyota Rumion / Ertiga, 6 + 1 / 7 + 1 Seater AC). Please share availability and rates.',
   },
   {
     id: 'suv',
