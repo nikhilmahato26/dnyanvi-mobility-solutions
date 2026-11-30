@@ -1,5 +1,4 @@
 import dzireImg from '../assets/fleet/WhatsApp Image 2026-11-28 at 22.10.47.jpeg';
-import crystaImg from '../assets/fleet/WhatsApp Image 2026-11-28 at 22.10.47 (2).jpeg';
 import hycrossImg from '../assets/fleet/WhatsApp Image 2026-11-28 at 22.10.48.jpeg';
 import suvBrandImg from '../assets/fleet/suv-brand-plate.webp';
 import fortunerImg from '../assets/fleet/WhatsApp Image 2026-11-28 at 22.10.47 (1).jpeg';
@@ -56,27 +55,14 @@ export const FLEET_CATEGORIES: FleetCategory[] = [
     id: 'muv',
     filterKey: 'MUV',
     category: 'MUV',
-    models: 'Ertiga / Carens',
-    seatingCapacity: '6 + 1 / 7 + 1 Seater',
-    acDetails: 'AC',
-    image: crystaImg,
-    imageAlt: 'Dnyanvi Mobility Solutions white MUV family touring vehicle',
-    bookingPreferenceOption: 'MUV (Innova Crysta / Ertiga)',
-    whatsappMessage:
-      'Hello Dnyanvi Mobility Solutions, I would like to enquire about MUV (Ertiga / Carens, 6 + 1 / 7 + 1 Seater AC). Please share availability and rates.',
-  },
-  {
-    id: 'premium-muv',
-    filterKey: 'MUV',
-    category: 'Premium MUV',
     models: 'Innova Crysta / Hycross',
     seatingCapacity: '6 + 1 / 7 + 1 Seater',
     acDetails: 'AC',
     image: hycrossImg,
-    imageAlt: 'Dnyanvi Mobility Solutions white Toyota Innova Hycross Premium MUV',
-    bookingPreferenceOption: 'Premium MUV (Innova Hycross)',
+    imageAlt: 'Dnyanvi Mobility Solutions white Toyota Innova Hycross MUV',
+    bookingPreferenceOption: 'MUV (Innova Crysta / Hycross)',
     whatsappMessage:
-      'Hello Dnyanvi Mobility Solutions, I would like to enquire about Premium MUV (Innova Crysta / Hycross, 6 + 1 / 7 + 1 Seater AC). Please share availability and rates.',
+      'Hello Dnyanvi Mobility Solutions, I would like to enquire about MUV (Innova Crysta / Hycross, 6 + 1 / 7 + 1 Seater AC). Please share availability and rates.',
   },
   {
     id: 'suv-standard',
