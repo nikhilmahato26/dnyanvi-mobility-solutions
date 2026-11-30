@@ -112,7 +112,7 @@ export const FLEET_CATEGORIES: FleetCategory[] = [
     seatingCapacity: '(10 / 13 / 16 / 17 Seater',
     acDetails: 'AC',
     image: tempoTravellerImg,
-    imageAlt: 'Dnyanvi Mobility Solutions Force Tempo Traveller group transport vehicle',
+    imageAlt: 'Dnyanvi Mobility Solutions white Force Urbania touring van',
     bookingPreferenceOption: 'Tempo Traveller / Urbania',
     whatsappMessage:
       'Hello Dnyanvi Mobility Solutions, I would like to enquire about Tempo Traveller (Urbania / Tempo Traveller, 10 / 13 / 16 / 17 Seater AC). Please share availability and rates.',
@@ -124,7 +124,7 @@ export const FLEET_CATEGORIES: FleetCategory[] = [
     seatingCapacity: '(35 / 43 / 45 / 49 Seater',
     acDetails: 'AC',
     image: luxuryCoachImg,
-    imageAlt: 'Modern luxury passenger coach bus',
+    imageAlt: 'Dnyanvi Mobility Solutions white Volvo luxury passenger coach bus',
     bookingPreferenceOption: 'Mini Bus / Luxury Coach',
     whatsappMessage:
       'Hello Dnyanvi Mobility Solutions, I would like to enquire about Bus & Coaches (35 / 43 / 45 / 49 Seater AC). Please share availability and rates.',
