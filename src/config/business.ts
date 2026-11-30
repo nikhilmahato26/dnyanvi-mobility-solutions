@@ -43,6 +43,12 @@ export const BUSINESS = {
   mapsUrl: 'https://maps.app.goo.gl/q14TzuR8QFtDGUTx9',
   mapsEmbedUrl:
     'https://www.google.com/maps?q=Sus+-+Pashan+Rd,+Near+Datta+Mandir,+Jai+Bhavani+Nagar,+Pashan,+Pune,+Maharashtra+411021,+India&output=embed',
+  social: {
+    instagramUrl: 'https://www.instagram.com/dnyanvimobilitysolutions/',
+    instagramHandle: '@dnyanvimobilitysolutions',
+    facebookUrl: 'https://www.facebook.com/share/1Ev1Aw8nSp/',
+    facebookLabel: 'Facebook',
+  },
   hero: {
     eyebrow: 'PREMIUM CAR RENTAL & CORPORATE MOBILITY SOLUTIONS',
     headlineLine1: 'Your Journey.',

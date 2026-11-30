@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Mail, MapPin, Phone, MessageCircle } from 'lucide-react';
 import { BUSINESS, NAV_ITEMS } from '../config/business';
 import { SERVICES } from '../config/services';
+import { SocialLinks } from './SocialLinks';
 
 export function Footer() {
   return (
@@ -30,6 +31,8 @@ export function Footer() {
                 {BUSINESS.footerDescription}
               </p>
             </div>
+
+            <SocialLinks variant="footer" className="pt-1" />
           </div>
 
           {/* Quick Links (3 Pages Only) */}

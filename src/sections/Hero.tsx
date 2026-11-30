@@ -9,6 +9,7 @@ import {
   Route,
 } from 'lucide-react';
 import { BUSINESS } from '../config/business';
+import { SocialLinks } from '../components/SocialLinks';
 
 const QUICK_ICON_MAP = {
   plane: Plane,
@@ -101,6 +102,16 @@ export function Hero() {
               >
                 <span>{BUSINESS.hero.secondaryCta}</span>
               </Link>
+            </motion.div>
+
+            {/* Social Links (Instagram & Facebook) */}
+            <motion.div
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.24 }}
+              className="mt-5"
+            >
+              <SocialLinks variant="hero" />
             </motion.div>
           </div>
 

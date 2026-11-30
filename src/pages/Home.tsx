@@ -30,6 +30,7 @@ const LOCAL_BUSINESS_JSON_LD = {
     addressCountry: 'IN',
   },
   hasMap: BUSINESS.mapsUrl,
+  sameAs: [BUSINESS.social.instagramUrl, BUSINESS.social.facebookUrl],
   areaServed: ['Pune', 'Mumbai', 'Maharashtra'],
 };
 

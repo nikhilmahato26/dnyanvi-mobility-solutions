@@ -1,6 +1,7 @@
 import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { BUSINESS } from '../config/business';
 import { ScrollReveal } from '../components/ScrollReveal';
+import { SocialLinks } from '../components/SocialLinks';
 
 interface ContactProps {
   showHeading?: boolean;
@@ -93,6 +94,8 @@ export function Contact({ showHeading = true }: ContactProps) {
             </p>
           </a>
         </div>
+
+        <SocialLinks variant="contact" />
       </div>
     </section>
   );
