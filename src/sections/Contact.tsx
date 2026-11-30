@@ -13,7 +13,7 @@ export function Contact({ showHeading = true }: ContactProps) {
       id="contact"
       aria-labelledby={showHeading ? 'contact-heading' : undefined}
       aria-label={showHeading ? undefined : 'Direct contact options'}
-      className="scroll-mt-20 border-t border-[#061727]/10 bg-white py-12 sm:py-14"
+      className="scroll-mt-24 border-t border-[#061727]/10 bg-white py-12 sm:py-14"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {showHeading && (

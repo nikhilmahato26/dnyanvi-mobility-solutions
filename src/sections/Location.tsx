@@ -7,7 +7,7 @@ export function Location() {
     <section
       id="location"
       aria-labelledby="office-location-heading"
-      className="scroll-mt-20 border-t border-[#061727]/10 bg-white py-12 sm:py-16"
+      className="scroll-mt-24 border-t border-[#061727]/10 bg-white py-12 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-8 lg:grid-cols-12">

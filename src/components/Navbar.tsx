@@ -45,18 +45,18 @@ export function Navbar() {
           : 'border-[#DC9D55]/20'
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-1.5 sm:px-6 sm:py-2 lg:px-8">
         {/* Brand Logo */}
         <Link
           to="/"
           className="group flex shrink-0 items-center gap-3 rounded-[4px] focus-visible:outline-2 focus-visible:outline-[#DC9D55]"
           aria-label={`${BUSINESS.name} — Home`}
         >
-          <div className="overflow-hidden rounded-[4px] bg-white px-2 py-1 shadow-xs transition-transform duration-200 group-hover:scale-[1.01]">
+          <div className="overflow-hidden rounded-[6px] bg-white px-2.5 py-1 shadow-xs transition-transform duration-200 group-hover:scale-[1.01]">
             <img
               src={BUSINESS.logo.src}
               alt={BUSINESS.logo.alt}
-              className="h-10 w-auto object-contain sm:h-11"
+              className="h-14 w-auto object-contain sm:h-16 lg:h-[70px]"
             />
           </div>
         </Link>

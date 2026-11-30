@@ -13,13 +13,13 @@ export function Footer() {
           <div className="space-y-4 lg:col-span-4">
             <Link
               to="/"
-              className="inline-block rounded-[4px] bg-white p-2 shadow-sm"
+              className="inline-block rounded-[6px] bg-white p-2.5 shadow-sm"
               aria-label={`${BUSINESS.name} — Back to home`}
             >
               <img
                 src={BUSINESS.logo.src}
                 alt={BUSINESS.logo.alt}
-                className="h-14 w-auto object-contain"
+                className="h-20 w-auto object-contain sm:h-24"
               />
             </Link>
 

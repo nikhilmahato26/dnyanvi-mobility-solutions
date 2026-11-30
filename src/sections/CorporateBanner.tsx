@@ -14,11 +14,11 @@ export function CorporateBanner({ onEnquireClick }: CorporateBannerProps) {
     >
       <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 sm:px-6 md:flex-row md:items-center lg:px-8">
         <div className="flex items-center gap-4">
-          <div className="hidden shrink-0 overflow-hidden rounded-[4px] bg-white p-1.5 sm:block">
+          <div className="hidden shrink-0 overflow-hidden rounded-[6px] bg-white p-2 shadow-xs sm:block">
             <img
               src={BUSINESS.logo.src}
               alt={BUSINESS.logo.alt}
-              className="h-12 w-auto object-contain"
+              className="h-16 w-auto object-contain lg:h-20"
             />
           </div>
           <div>

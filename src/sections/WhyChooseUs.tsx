@@ -21,7 +21,7 @@ export function WhyChooseUs() {
     <section
       id="why-choose-us"
       aria-labelledby="why-choose-heading"
-      className="scroll-mt-20 border-t border-[#061727]/8 bg-[#FAF9F6] py-14 sm:py-16"
+      className="scroll-mt-24 border-t border-[#061727]/8 bg-[#FAF9F6] py-14 sm:py-16"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <ScrollReveal>

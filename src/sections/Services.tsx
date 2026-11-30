@@ -11,7 +11,7 @@ export function Services({ onSelectServiceForBooking }: ServicesProps) {
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="scroll-mt-20 border-t border-[#061727]/8 bg-[#FAF9F6] py-14 sm:py-18 lg:py-22"
+      className="scroll-mt-24 border-t border-[#061727]/8 bg-[#FAF9F6] py-14 sm:py-18 lg:py-22"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
