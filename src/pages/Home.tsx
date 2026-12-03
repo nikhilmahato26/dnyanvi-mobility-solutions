@@ -54,14 +54,6 @@ export function Home() {
     [scrollToBooking]
   );
 
-  const handleSelectVehicleForBooking = useCallback(
-    (vehiclePreference: string) => {
-      setBookingPrefill({ vehiclePreference, nonce: Date.now() });
-      scrollToBooking();
-    },
-    [scrollToBooking]
-  );
-
   return (
     <>
       <Helmet>
@@ -88,12 +80,8 @@ export function Home() {
         <WhyChooseUs />
         <About />
         <Services onSelectServiceForBooking={handleSelectServiceForBooking} />
-        <Fleet onSelectVehicleForBooking={handleSelectVehicleForBooking} />
-        <CorporateBanner
-          onEnquireClick={() =>
-            handleSelectServiceForBooking('Corporate & Business Travel')
-          }
-        />
+        <Fleet />
+        <CorporateBanner />
         <Contact showHeading />
         <Booking prefill={bookingPrefill} />
         <Location />

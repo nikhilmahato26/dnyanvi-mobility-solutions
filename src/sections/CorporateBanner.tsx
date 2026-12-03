@@ -1,12 +1,12 @@
-import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { BUSINESS } from '../config/business';
+import { buildWhatsAppUrl } from '../lib/whatsapp';
 
-interface CorporateBannerProps {
-  onEnquireClick?: () => void;
-}
+const CORPORATE_WHATSAPP_URL = buildWhatsAppUrl(
+  'Hello Dnyanvi Mobility Solutions, I would like to enquire about Corporate Mobility Solutions for employee travel, business meetings and corporate events. Please share details.'
+);
 
-export function CorporateBanner({ onEnquireClick }: CorporateBannerProps) {
+export function CorporateBanner() {
   return (
     <section
       aria-label="Corporate Mobility Solutions"
@@ -31,24 +31,15 @@ export function CorporateBanner({ onEnquireClick }: CorporateBannerProps) {
           </div>
         </div>
 
-        {onEnquireClick ? (
-          <button
-            type="button"
-            onClick={onEnquireClick}
-            className="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-[4px] bg-[#AF702C] px-7 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white shadow-md transition-colors hover:bg-[#8D5313] cursor-pointer"
-          >
-            <span>{BUSINESS.corporateBanner.ctaLabel}</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </button>
-        ) : (
-          <Link
-            to="/contact?type=Corporate+%26+Business+Travel#booking"
-            className="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-[4px] bg-[#AF702C] px-7 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white shadow-md transition-colors hover:bg-[#8D5313]"
-          >
-            <span>{BUSINESS.corporateBanner.ctaLabel}</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        )}
+        <a
+          href={CORPORATE_WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-[4px] bg-[#AF702C] px-7 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white shadow-md transition-colors hover:bg-[#8D5313]"
+        >
+          <span>{BUSINESS.corporateBanner.ctaLabel}</span>
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </a>
       </div>
     </section>
   );

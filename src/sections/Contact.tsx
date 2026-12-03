@@ -75,7 +75,7 @@ export function Contact({ showHeading = true }: ContactProps) {
               Email Us
             </p>
             <p className="mt-1 text-xs font-semibold text-[#4C5A69] group-hover:text-[#AF702C] sm:text-[13px]">
-              dnyanvimobilitysolutions<wbr />@gmail.com
+              bookings<wbr />@dnyanvimobilitysolutions.com
             </p>
           </a>
 

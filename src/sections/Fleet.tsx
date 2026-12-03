@@ -7,11 +7,7 @@ import {
 import { FleetCard } from '../components/FleetCard';
 import { ScrollReveal } from '../components/ScrollReveal';
 
-interface FleetProps {
-  onSelectVehicleForBooking: (vehiclePreference: string) => void;
-}
-
-export function Fleet({ onSelectVehicleForBooking }: FleetProps) {
+export function Fleet() {
   const [activeFilter, setActiveFilter] = useState<FleetFilterKey>('All Vehicles');
 
   const visibleFleet =
@@ -67,17 +63,14 @@ export function Fleet({ onSelectVehicleForBooking }: FleetProps) {
           })}
         </div>
 
-        {/* Centered 3-column Wrap Grid (balances 7 cards & filtered subsets cleanly) */}
+        {/* Centered 3-column Wrap Grid */}
         <div className="mt-9 flex flex-wrap justify-center gap-6 lg:mt-10 lg:gap-7">
           {visibleFleet.map((fleet) => (
             <div
               key={fleet.id}
               className="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-18.7px)]"
             >
-              <FleetCard
-                fleet={fleet}
-                onSelectVehicle={onSelectVehicleForBooking}
-              />
+              <FleetCard fleet={fleet} />
             </div>
           ))}
         </div>

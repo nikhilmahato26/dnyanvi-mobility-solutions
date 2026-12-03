@@ -4,10 +4,9 @@ import { buildWhatsAppUrl } from '../lib/whatsapp';
 
 interface FleetCardProps {
   fleet: FleetCategory;
-  onSelectVehicle?: (vehiclePreference: string) => void;
 }
 
-export function FleetCard({ fleet, onSelectVehicle }: FleetCardProps) {
+export function FleetCard({ fleet }: FleetCardProps) {
   const whatsappUrl = buildWhatsAppUrl(fleet.whatsappMessage);
   const hasOpenParen = fleet.seatingCapacity.startsWith('(');
 
@@ -54,28 +53,17 @@ export function FleetCard({ fleet, onSelectVehicle }: FleetCardProps) {
           </span>
         </div>
 
-        {/* Single Centered Golden Enquire CTA matching Reference */}
+        {/* Single Centered Golden Enquire CTA -> WhatsApp */}
         <div className="mt-auto w-full pt-5">
-          {onSelectVehicle ? (
-            <button
-              type="button"
-              onClick={() => onSelectVehicle(fleet.bookingPreferenceOption)}
-              className="inline-flex min-h-[42px] w-full max-w-[200px] items-center justify-center gap-2 rounded-[6px] bg-gradient-to-b from-[#CF8E3B] to-[#AD6D22] px-5 py-2.5 text-xs font-bold tracking-wide text-white shadow-[0_4px_12px_rgba(175,112,44,0.28)] transition-all duration-200 hover:from-[#BD7D2D] hover:to-[#965B17] hover:shadow-[0_6px_16px_rgba(175,112,44,0.36)] cursor-pointer"
-            >
-              <span>Enquire Now</span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </button>
-          ) : (
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[42px] w-full max-w-[200px] items-center justify-center gap-2 rounded-[6px] bg-gradient-to-b from-[#CF8E3B] to-[#AD6D22] px-5 py-2.5 text-xs font-bold tracking-wide text-white shadow-[0_4px_12px_rgba(175,112,44,0.28)] transition-all duration-200 hover:from-[#BD7D2D] hover:to-[#965B17]"
-            >
-              <span>Enquire Now</span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-          )}
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[42px] w-full max-w-[200px] items-center justify-center gap-2 rounded-[6px] bg-gradient-to-b from-[#CF8E3B] to-[#AD6D22] px-5 py-2.5 text-xs font-bold tracking-wide text-white shadow-[0_4px_12px_rgba(175,112,44,0.28)] transition-all duration-200 hover:from-[#BD7D2D] hover:to-[#965B17] hover:shadow-[0_6px_16px_rgba(175,112,44,0.36)]"
+          >
+            <span>Enquire Now</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
         </div>
       </div>
     </article>

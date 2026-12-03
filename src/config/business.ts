@@ -31,8 +31,8 @@ export const BUSINESS = {
   whatsappDisplay: '+91 91850 97709',
   whatsappNumber: '919185097709',
   whatsappHref: 'https://wa.me/919185097709',
-  email: 'dnyanvimobilitysolutions@gmail.com',
-  emailHref: 'mailto:dnyanvimobilitysolutions@gmail.com',
+  email: 'bookings@dnyanvimobilitysolutions.com',
+  emailHref: 'mailto:bookings@dnyanvimobilitysolutions.com',
   address: {
     street: 'Sus - Pashan Rd, Near Datta Mandir',
     locality: 'Jai Bhavani Nagar, Pashan',

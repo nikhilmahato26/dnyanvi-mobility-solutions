@@ -15,10 +15,6 @@ export function ServicesFleetPage() {
     navigate(`/contact?type=${encodeURIComponent(travelType)}#booking`);
   };
 
-  const handleSelectVehicleForBooking = (vehiclePreference: string) => {
-    navigate(`/contact?vehicle=${encodeURIComponent(vehiclePreference)}#booking`);
-  };
-
   return (
     <>
       <Helmet>
@@ -64,7 +60,7 @@ export function ServicesFleetPage() {
         </section>
 
         <Services onSelectServiceForBooking={handleSelectServiceForBooking} />
-        <Fleet onSelectVehicleForBooking={handleSelectVehicleForBooking} />
+        <Fleet />
         <CorporateBanner />
       </Layout>
     </>
